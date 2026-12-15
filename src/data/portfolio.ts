@@ -82,8 +82,9 @@ export const DEVELOPER = {
   shortName: 'Joshua Eviota',
   initials: 'JE',
   avatar: '/profile.jpg',
-  titleLine: 'Aspiring Web Developer | Networking | IT Support',
+  titleLine: 'IT Student | Aspiring Web Developer | Networking | IT Support',
   typingTitles: [
+    'IT Student',
     'Aspiring Web Developer',
     'Networking Enthusiast',
     'IT Support Specialist',
@@ -222,7 +223,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 
 export const EDUCATION_TIMELINE: EducationItem[] = [
   {
-    level: 'College',
+    level: 'College · IT Student',
     school: 'Northern Bukidnon State College (NBSC)',
     period: '2023–2027',
     status: 'Currently pursuing college education.',

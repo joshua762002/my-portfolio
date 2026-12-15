@@ -11,6 +11,9 @@ export default function Footer() {
           <div className="text-sm font-medium text-zinc-900 dark:text-slate-200">
             Designed &amp; Developed by {DEVELOPER.name}
           </div>
+          <div className="text-[11px] font-mono text-red-800 dark:text-red-300">
+            IT Student · {DEVELOPER.school}
+          </div>
           <div>
             © {year} {DEVELOPER.name}. All rights reserved.
           </div>
