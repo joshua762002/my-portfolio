@@ -54,6 +54,7 @@ export interface AchievementItem {
   recognition: string;
   project: string;
   venue: string;
+  date?: string;
   image?: string;
 }
 
@@ -91,6 +92,13 @@ export const DEVELOPER = {
     "I'm a hardworking and determined IT student who is passionate about programming, technology, and building websites. I enjoy learning new technologies, developing creative solutions, and challenging myself to become a better developer.",
   school: 'Northern Bukidnon State College (NBSC)',
   country: 'Philippines',
+  location: 'Alae, Manolo Fortich, Bukidnon, Philippines',
+  coordinates: {
+    lat: 8.4178,
+    lng: 124.8089,
+  },
+  mapLinkUrl:
+    'https://www.openstreetmap.org/?mlat=8.4178&mlon=124.8089#map=15/8.4178/124.8089',
   email: 'joshuaeviota60@gmail.com',
   phone: '09244700847',
   githubUrl: 'https://github.com/joshua762002',
@@ -203,9 +211,11 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'dict-startup-top-20',
     title: 'DICT Startup Top 20',
-    recognition: 'Selected as one of the Top 20 startup entries.',
+    recognition:
+      'CommutAI was selected as one of the Top 20 Startups in Region 10, recognizing its innovation and potential to improve public transportation.',
     project: 'CommutAI',
     venue: 'Bukidnon State University (BukSU)',
+    date: 'October 22, 2026',
     image: '/achievement-dict.jpg',
   },
 ];

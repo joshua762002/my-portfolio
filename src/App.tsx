@@ -14,20 +14,26 @@ import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import { NAV_ITEMS, type ProjectItem } from './data/portfolio';
 import { useActiveSection } from './hooks/useActiveSection';
+import { useTheme } from './hooks/useTheme';
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
 export default function App() {
   const activeSection = useActiveSection(SECTION_IDS);
+  const { theme, toggleTheme } = useTheme();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
-    <div className="relative min-h-screen bg-[#070507] text-[#F8FAFC]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#FAF7F8] text-zinc-900 dark:bg-[#070507] dark:text-[#F8FAFC] transition-colors duration-300">
       <ScrollProgress />
-      <BackgroundEffects />
+      <BackgroundEffects theme={theme} />
 
       <div className="relative z-10">
-        <Navbar activeSection={activeSection} />
+        <Navbar
+          activeSection={activeSection}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
 
         <main>
           <HeroSection />

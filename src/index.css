@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -15,10 +17,15 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #070507;
-    color: #f8fafc;
+    background-color: #faf7f8;
+    color: #181114;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+  }
+
+  html.dark {
+    background-color: #070507;
+    color: #f8fafc;
   }
 
   h1,
@@ -33,23 +40,39 @@
   }
 
   ::-webkit-scrollbar-track {
+    background: #f5eff1;
+  }
+
+  html.dark ::-webkit-scrollbar-track {
     background: #070507;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #2c161b;
+    background: #d6c3c8;
     border-radius: 9999px;
   }
 
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #2c161b;
+  }
+
   ::-webkit-scrollbar-thumb:hover {
+    background: #dc2626;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover {
     background: #7f1d1d;
   }
 }
 
 /* Fine subtle crimson dot-matrix backdrop */
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(248, 113, 113, 0.2) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(185, 28, 28, 0.16) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+html.dark .bg-dot-matrix {
+  background-image: radial-gradient(rgba(248, 113, 113, 0.2) 1px, transparent 1px);
 }
 
 @keyframes aurora-float {
@@ -70,19 +93,34 @@
   animation: aurora-float 19s ease-in-out infinite reverse;
 }
 
-/* Selective crimson glassmorphism card */
+/* Selective crimson glassmorphism card (Light & Dark) */
 .glass-card {
-  background: linear-gradient(180deg, rgba(24, 13, 17, 0.8) 0%, rgba(12, 7, 10, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(252, 247, 248, 0.95) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(24, 17, 20, 0.08);
+  box-shadow: 0 12px 32px -20px rgba(24, 17, 20, 0.12);
   transition:
     border-color 0.3s ease,
     transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .glass-card:hover {
+  border-color: rgba(220, 38, 38, 0.35);
+  box-shadow:
+    0 20px 44px -22px rgba(220, 38, 38, 0.18),
+    0 0 24px -12px rgba(244, 63, 94, 0.14);
+}
+
+html.dark .glass-card {
+  background: linear-gradient(180deg, rgba(24, 13, 17, 0.8) 0%, rgba(12, 7, 10, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+html.dark .glass-card:hover {
   border-color: rgba(239, 68, 68, 0.42);
   box-shadow:
     0 20px 50px -24px rgba(0, 0, 0, 0.88),
@@ -128,7 +166,7 @@
 }
 
 .text-gradient-accent {
-  background: linear-gradient(90deg, #f87171, #ef4444, #fb7185, #fb923c, #f87171);
+  background: linear-gradient(90deg, #dc2626, #e11d48, #ef4444, #ea580c, #dc2626);
   background-size: 240% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -136,37 +174,28 @@
   animation: gradient-shift 7s ease infinite;
 }
 
-/* Typing caret */
-@keyframes caret-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
+html.dark .text-gradient-accent {
+  background: linear-gradient(90deg, #f87171, #ef4444, #fb7185, #fb923c, #f87171);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Smooth organic role transition (no robotic blinking) */
+@keyframes role-fade-in {
+  from {
     opacity: 0;
+    transform: translateY(6px);
   }
-}
-
-.animate-caret {
-  animation: caret-blink 1s step-end infinite;
-}
-
-/* Gentle pulse for availability dot */
-@keyframes pulse-soft {
-  0%,
-  100% {
+  to {
     opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.85);
+    transform: translateY(0);
   }
 }
 
-.animate-pulse-soft {
-  animation: pulse-soft 2.4s ease-in-out infinite;
+.animate-role-fade {
+  animation: role-fade-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Rotating conic border glow for featured portrait */
@@ -191,10 +220,10 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(239, 68, 68, 0.65) 70deg,
-    rgba(244, 63, 94, 0.75) 130deg,
+    rgba(220, 38, 38, 0.55) 70deg,
+    rgba(225, 29, 72, 0.65) 130deg,
     transparent 200deg,
-    rgba(251, 146, 60, 0.35) 280deg,
+    rgba(234, 88, 12, 0.3) 280deg,
     transparent 360deg
   );
   animation: conic-spin 10s linear infinite;
@@ -255,7 +284,8 @@
   .aurora-orb-crimson,
   .aurora-orb-rose,
   .conic-crimson-ring::before,
-  .animate-route-flow {
+  .animate-route-flow,
+  .animate-role-fade {
     animation: none;
   }
   .btn-crimson-shine::after {
