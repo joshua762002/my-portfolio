@@ -1,25 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #09090B;
-  --color-surface: #111114;
-  --color-surface-elevated: #17171B;
-  --color-champagne: #E2C799;
-  --color-champagne-muted: #B89D72;
-  --color-ink: #F4F4F5;
-  --color-ink-muted: #9898A3;
+  --color-void: #07080d;
+  --color-charcoal: #0d1018;
+  --color-panel: #121623;
+  --color-electric: #3b82f6;
+  --color-violet: #8b5cf6;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #09090b;
-    color: #f4f4f5;
+    background-color: #07080d;
+    color: #f8fafc;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
   }
 
   ::-webkit-scrollbar {
@@ -27,38 +33,103 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090b;
+    background: #07080d;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #232329;
+    background: #1e2436;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #34343d;
+    background: #334155;
   }
 }
 
-/* Subtle editorial film grain */
-.grain-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+/* Fine subtle dot-matrix backdrop */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Editorial hairline border glow on hover */
-.card-surface {
-  background: linear-gradient(180deg, rgba(22, 22, 27, 0.85) 0%, rgba(14, 14, 18, 0.92) 100%);
+@keyframes aurora-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+.aurora-orb-blue {
+  animation: aurora-float 16s ease-in-out infinite;
+}
+
+.aurora-orb-violet {
+  animation: aurora-float 20s ease-in-out infinite reverse;
+}
+
+/* Selective glassmorphism card */
+.glass-card {
+  background: linear-gradient(180deg, rgba(18, 22, 35, 0.78) 0%, rgba(11, 13, 21, 0.9) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease;
 }
 
-.card-surface:hover {
-  border-color: rgba(226, 199, 153, 0.28);
-  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.75), 0 0 32px -12px rgba(226, 199, 153, 0.12);
+.glass-card:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow:
+    0 20px 50px -24px rgba(0, 0, 0, 0.85),
+    0 0 28px -10px rgba(59, 130, 246, 0.18),
+    0 0 24px -12px rgba(139, 92, 246, 0.16);
 }
 
+/* Subtle animated gradient accent */
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-gradient-accent {
+  background: linear-gradient(90deg, #60a5fa, #a78bfa, #38bdf8, #60a5fa);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Typing caret */
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
+/* Gentle pulse for availability dot */
 @keyframes pulse-soft {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
@@ -69,20 +140,35 @@
 }
 
 .animate-pulse-soft {
-  animation: pulse-soft 2.6s ease-in-out infinite;
+  animation: pulse-soft 2.5s ease-in-out infinite;
 }
 
-@keyframes modal-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.99);
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
+  .reveal {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
+    transition: none;
   }
-}
-
-.animate-modal-enter {
-  animation: modal-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  .text-gradient-accent,
+  .aurora-orb-blue,
+  .aurora-orb-violet {
+    animation: none;
+  }
 }
