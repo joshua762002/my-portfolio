@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.12) {
+export type ScrollDirection = 'down' | 'up';
+
+export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.08) {
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
+  const [fromAbove, setFromAbove] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -17,15 +20,19 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          observer.disconnect();
+        } else {
+          // Track whether element exited above or below viewport so
+          // scrolling down slides up, and scrolling up slides down.
+          setFromAbove(entry.boundingClientRect.top < 0);
+          setVisible(false);
         }
       },
-      { threshold, rootMargin: '0px 0px -40px 0px' }
+      { threshold, rootMargin: '-20px 0px -20px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, [threshold]);
 
-  return { ref, visible };
+  return { ref, visible, fromAbove };
 }

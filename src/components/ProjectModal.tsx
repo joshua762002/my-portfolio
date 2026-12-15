@@ -29,14 +29,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 dark:bg-black/80 backdrop-blur-md"
+      className="animate-backdrop-fade fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 dark:bg-black/80 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
     >
       <div
-        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#10090C] border border-red-200 dark:border-red-400/30 shadow-[0_25px_70px_-15px_rgba(220,38,38,0.28)] dark:shadow-[0_25px_70px_-15px_rgba(239,68,68,0.38)] overflow-hidden"
+        className="animate-modal-pro w-full max-w-2xl rounded-2xl bg-[#F8F4F2] dark:bg-[#10090C] border border-stone-300 dark:border-red-400/30 shadow-[0_25px_70px_-15px_rgba(120,30,45,0.28)] dark:shadow-[0_25px_70px_-15px_rgba(239,68,68,0.38)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-white/[0.02]">

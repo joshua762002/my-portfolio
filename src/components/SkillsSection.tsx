@@ -66,7 +66,10 @@ export default function SkillsSection() {
                       <span className="text-zinc-800 dark:text-slate-200">{skill.level}</span>
                     </div>
                     <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-white/[0.06] overflow-hidden">
-                      <div className="h-full w-3/5 rounded-full bg-gradient-to-r from-red-500 to-rose-500 transition-all duration-500 group-hover:w-[68%]" />
+                      <div
+                        style={{ transitionDelay: `${idx * 65 + 180}ms` }}
+                        className="skill-bar-fill h-full w-3/5 rounded-full bg-gradient-to-r from-red-700 to-rose-600 dark:from-red-500 dark:to-rose-500 group-hover:w-[68%]"
+                      />
                     </div>
                   </div>
                 </div>

@@ -295,17 +295,17 @@ export default function ContactSection() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
                     aria-invalid={Boolean(errors.name)}
-                    className="w-full rounded-xl bg-zinc-50 dark:bg-[#0A0608] border border-zinc-200 dark:border-white/10 focus:border-red-500 dark:focus:border-red-400 px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors"
+                    className="w-full rounded-xl bg-[#EFE9E6]/80 dark:bg-[#0A0608] border border-stone-300/80 dark:border-white/10 focus:border-red-700 dark:focus:border-red-400 px-4 py-2.5 text-sm text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors"
                   />
                   {errors.name && (
-                    <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.name}</p>
+                    <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">{errors.name}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-mono text-zinc-700 dark:text-slate-300 mb-1.5"
+                    className="block text-xs font-mono text-stone-700 dark:text-slate-300 mb-1.5"
                   >
                     Email
                   </label>
@@ -316,10 +316,10 @@ export default function ContactSection() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className="w-full rounded-xl bg-zinc-50 dark:bg-[#0A0608] border border-zinc-200 dark:border-white/10 focus:border-red-500 dark:focus:border-red-400 px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors"
+                    className="w-full rounded-xl bg-[#EFE9E6]/80 dark:bg-[#0A0608] border border-stone-300/80 dark:border-white/10 focus:border-red-700 dark:focus:border-red-400 px-4 py-2.5 text-sm text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors"
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.email}</p>
+                    <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -327,7 +327,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-xs font-mono text-zinc-700 dark:text-slate-300 mb-1.5"
+                  className="block text-xs font-mono text-stone-700 dark:text-slate-300 mb-1.5"
                 >
                   Subject (Optional)
                 </label>
@@ -337,14 +337,14 @@ export default function ContactSection() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Internship, Collaboration, or Question"
-                  className="w-full rounded-xl bg-zinc-50 dark:bg-[#0A0608] border border-zinc-200 dark:border-white/10 focus:border-red-500 dark:focus:border-red-400 px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors"
+                  className="w-full rounded-xl bg-[#EFE9E6]/80 dark:bg-[#0A0608] border border-stone-300/80 dark:border-white/10 focus:border-red-700 dark:focus:border-red-400 px-4 py-2.5 text-sm text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-mono text-zinc-700 dark:text-slate-300 mb-1.5"
+                  className="block text-xs font-mono text-stone-700 dark:text-slate-300 mb-1.5"
                 >
                   Message
                 </label>
@@ -355,7 +355,7 @@ export default function ContactSection() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Write your message here..."
                   aria-invalid={Boolean(errors.message)}
-                  className="w-full rounded-xl bg-zinc-50 dark:bg-[#0A0608] border border-zinc-200 dark:border-white/10 focus:border-red-500 dark:focus:border-red-400 px-4 py-3 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors resize-none"
+                  className="w-full rounded-xl bg-[#EFE9E6]/80 dark:bg-[#0A0608] border border-stone-300/80 dark:border-white/10 focus:border-red-700 dark:focus:border-red-400 px-4 py-3 text-sm text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors resize-none"
                 />
                 {errors.message && (
                   <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.message}</p>

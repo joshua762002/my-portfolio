@@ -46,7 +46,7 @@ export default function CapstoneSection() {
                 </p>
               </div>
 
-              <div className="lg:col-span-4 space-y-3 rounded-xl bg-zinc-100/80 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.08] p-4 sm:p-5">
+              <div className="lg:col-span-4 space-y-3 rounded-xl bg-[#EFE9E6] dark:bg-white/[0.03] border border-stone-300/70 dark:border-white/[0.08] p-4 sm:p-5">
                 <div className="flex items-start gap-3">
                   <Building2 className="w-4 h-4 text-red-600 dark:text-red-400 mt-0.5 shrink-0" aria-hidden="true" />
                   <div>

@@ -56,13 +56,13 @@ export default function AchievementsSection() {
                       setSelectedAchievement(item);
                     }
                   }}
-                  className={`group relative rounded-2xl p-[1px] bg-gradient-to-r from-red-500/45 via-rose-500/45 to-orange-500/35 shadow-[0_18px_45px_-22px_rgba(220,38,38,0.25)] dark:shadow-[0_20px_60px_-24px_rgba(239,68,68,0.38)] transition-all ${
+                  className={`group relative rounded-2xl p-[1px] bg-gradient-to-r from-red-800/30 via-rose-800/30 to-amber-800/20 dark:from-red-500/45 dark:via-rose-500/45 dark:to-orange-500/35 shadow-[0_14px_35px_-22px_rgba(120,30,45,0.2)] dark:shadow-[0_20px_60px_-24px_rgba(239,68,68,0.38)] transition-all ${
                     hasImage
-                      ? 'cursor-pointer hover:from-red-500/75 hover:via-rose-500/75 hover:to-orange-500/65 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400'
+                      ? 'cursor-pointer hover:from-red-700/55 hover:via-rose-700/55 hover:to-amber-700/45 dark:hover:from-red-500/75 dark:hover:via-rose-500/75 dark:hover:to-orange-500/65 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700'
                       : ''
                   }`}
                 >
-                  <div className="rounded-[15px] bg-white/95 dark:bg-[#0D080A]/95 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                  <div className="rounded-[15px] bg-[#F8F4F2]/95 dark:bg-[#0D080A]/95 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div className="lg:col-span-8 space-y-4">
                       <div className="flex flex-wrap items-center gap-2.5">
                         <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 dark:bg-red-500/15 border border-red-500/25 dark:border-red-400/30 text-xs font-mono text-red-700 dark:text-red-300">
@@ -87,7 +87,7 @@ export default function AchievementsSection() {
                       </p>
                     </div>
 
-                    <div className="lg:col-span-4 space-y-3 rounded-xl bg-zinc-100/80 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.08] p-4 sm:p-5">
+                    <div className="lg:col-span-4 space-y-3 rounded-xl bg-[#EFE9E6] dark:bg-white/[0.03] border border-stone-300/70 dark:border-white/[0.08] p-4 sm:p-5">
                       <div className="flex items-start gap-3">
                         <Layers className="w-4 h-4 text-red-600 dark:text-red-400 mt-0.5 shrink-0" aria-hidden="true" />
                         <div>
@@ -137,14 +137,14 @@ export default function AchievementsSection() {
       {/* Achievement Photo Modal */}
       {selectedAchievement?.image && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 dark:bg-black/85 backdrop-blur-md"
+          className="animate-backdrop-fade fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 dark:bg-black/85 backdrop-blur-md"
           onClick={() => setSelectedAchievement(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="achievement-modal-title"
         >
           <div
-            className="w-full max-w-3xl rounded-2xl bg-white dark:bg-[#10090C] border border-red-200 dark:border-red-400/35 shadow-[0_25px_75px_-15px_rgba(220,38,38,0.35)] dark:shadow-[0_25px_75px_-15px_rgba(239,68,68,0.45)] overflow-hidden"
+            className="animate-modal-pro w-full max-w-3xl rounded-2xl bg-[#F8F4F2] dark:bg-[#10090C] border border-stone-300 dark:border-red-400/35 shadow-[0_25px_75px_-15px_rgba(120,30,45,0.32)] dark:shadow-[0_25px_75px_-15px_rgba(239,68,68,0.45)] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-white/[0.02]">

@@ -14,13 +14,20 @@ export default function Reveal({
   delayMs = 0,
   variant = 'up',
 }: RevealProps) {
-  const { ref, visible } = useReveal<HTMLDivElement>();
+  const { ref, visible, fromAbove } = useReveal<HTMLDivElement>();
+
+  // When scrolling back up to an element that was above the viewport,
+  // slide it smoothly downward into view instead of upward.
+  const activeVariant =
+    variant === 'up' && fromAbove ? 'down' : variant;
 
   return (
     <div
       ref={ref}
-      style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`reveal reveal-${variant} ${visible ? 'reveal-visible' : ''} ${className}`}
+      style={{ transitionDelay: visible && delayMs ? `${delayMs}ms` : '0ms' }}
+      className={`reveal reveal-${activeVariant} ${
+        visible ? 'reveal-visible' : ''
+      } ${className}`}
     >
       {children}
     </div>

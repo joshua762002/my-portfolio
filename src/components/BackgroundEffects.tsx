@@ -74,7 +74,7 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
       ctx.clearRect(0, 0, width, height);
       const maxDist = width < 768 ? 120 : 165;
 
-      // Subtle interactive crimson cursor aura
+      // Subtle interactive cursor aura (soft & non-glaring in light mode)
       if (pointer.active && !prefersReduced) {
         const glow = ctx.createRadialGradient(
           pointer.x,
@@ -86,11 +86,11 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
         );
         glow.addColorStop(
           0,
-          isDark ? 'rgba(239, 68, 68, 0.14)' : 'rgba(220, 38, 38, 0.08)'
+          isDark ? 'rgba(239, 68, 68, 0.14)' : 'rgba(159, 18, 57, 0.04)'
         );
         glow.addColorStop(
           0.45,
-          isDark ? 'rgba(244, 63, 94, 0.05)' : 'rgba(225, 29, 72, 0.03)'
+          isDark ? 'rgba(244, 63, 94, 0.05)' : 'rgba(159, 18, 57, 0.015)'
         );
         glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = glow;
@@ -110,7 +110,7 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
         ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
         ctx.strokeStyle = isDark
           ? `rgba(248, 113, 113, ${rip.alpha})`
-          : `rgba(220, 38, 38, ${rip.alpha * 0.75})`;
+          : `rgba(159, 18, 57, ${rip.alpha * 0.45})`;
         ctx.lineWidth = 1.4;
         ctx.stroke();
       }
@@ -135,7 +135,7 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
           ? p.hue === 'crimson'
             ? `rgba(239, 68, 68, ${0.1 * pulse})`
             : `rgba(244, 63, 94, ${0.09 * pulse})`
-          : `rgba(220, 38, 38, ${0.07 * pulse})`;
+          : `rgba(159, 18, 57, ${0.03 * pulse})`;
         ctx.fill();
 
         // Draw crisp core node
@@ -145,9 +145,7 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
           ? p.hue === 'crimson'
             ? `rgba(248, 113, 113, ${0.65 * pulse})`
             : `rgba(251, 113, 133, ${0.58 * pulse})`
-          : p.hue === 'crimson'
-          ? `rgba(220, 38, 38, ${0.42 * pulse})`
-          : `rgba(225, 29, 72, ${0.38 * pulse})`;
+          : `rgba(136, 19, 55, ${0.22 * pulse})`;
         ctx.fill();
 
         // Connect node to cursor when nearby
@@ -156,13 +154,13 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
           const pdy = p.y - pointer.y;
           const pDist = Math.hypot(pdx, pdy);
           if (pDist < 190) {
-            const pAlpha = (1 - pDist / 190) * (isDark ? 0.36 : 0.24);
+            const pAlpha = (1 - pDist / 190) * (isDark ? 0.36 : 0.14);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(pointer.x, pointer.y);
             ctx.strokeStyle = isDark
               ? `rgba(239, 68, 68, ${pAlpha})`
-              : `rgba(220, 38, 38, ${pAlpha})`;
+              : `rgba(136, 19, 55, ${pAlpha})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -176,7 +174,7 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
           const dist = Math.hypot(dx, dy);
 
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * (isDark ? 0.19 : 0.13);
+            const alpha = (1 - dist / maxDist) * (isDark ? 0.19 : 0.08);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
@@ -184,7 +182,7 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
               ? p.hue === 'crimson'
                 ? `rgba(239, 68, 68, ${alpha})`
                 : `rgba(244, 63, 94, ${alpha})`
-              : `rgba(220, 38, 38, ${alpha})`;
+              : `rgba(136, 19, 55, ${alpha})`;
             ctx.lineWidth = 0.85;
             ctx.stroke();
           }
@@ -247,7 +245,7 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#FAF7F8] dark:bg-[#070507] transition-colors duration-300"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#F1ECE9] dark:bg-[#070507] transition-colors duration-300"
     >
       {/* Layered Atmospheric Radial Wash */}
       <div
@@ -255,17 +253,17 @@ export default function BackgroundEffects({ theme }: BackgroundEffectsProps) {
         style={{
           background: isDark
             ? 'radial-gradient(ellipse 80% 55% at 50% -10%, rgba(239, 68, 68, 0.18), transparent 65%), radial-gradient(ellipse 65% 50% at 90% 85%, rgba(244, 63, 94, 0.14), transparent 65%), radial-gradient(ellipse 55% 45% at 10% 70%, rgba(220, 38, 38, 0.1), transparent 65%)'
-            : 'radial-gradient(ellipse 80% 55% at 50% -10%, rgba(239, 68, 68, 0.09), transparent 65%), radial-gradient(ellipse 65% 50% at 90% 85%, rgba(244, 63, 94, 0.08), transparent 65%), radial-gradient(ellipse 55% 45% at 10% 70%, rgba(220, 38, 38, 0.05), transparent 65%)',
+            : 'radial-gradient(ellipse 80% 55% at 50% -10%, rgba(159, 18, 57, 0.045), transparent 65%), radial-gradient(ellipse 65% 50% at 90% 85%, rgba(185, 28, 28, 0.035), transparent 65%)',
         }}
       />
 
-      {/* Slow Breathing Crimson Aurora Orbs */}
-      <div className="aurora-orb-crimson absolute -top-36 -left-24 w-[560px] h-[560px] rounded-full bg-red-500/[0.08] dark:bg-red-600/[0.14] blur-[140px]" />
-      <div className="aurora-orb-rose absolute top-1/2 -right-32 w-[520px] h-[520px] rounded-full bg-rose-500/[0.08] dark:bg-rose-600/[0.13] blur-[140px]" />
+      {/* Slow Breathing Aurora Orbs (very gentle in light mode) */}
+      <div className="aurora-orb-crimson absolute -top-36 -left-24 w-[560px] h-[560px] rounded-full bg-rose-400/[0.04] dark:bg-red-600/[0.14] blur-[140px]" />
+      <div className="aurora-orb-rose absolute top-1/2 -right-32 w-[520px] h-[520px] rounded-full bg-red-400/[0.04] dark:bg-rose-600/[0.13] blur-[140px]" />
 
       {/* Fine Radial-Masked Dot Matrix */}
       <div
-        className="absolute inset-0 bg-dot-matrix opacity-45 dark:opacity-55"
+        className="absolute inset-0 bg-dot-matrix opacity-25 dark:opacity-55"
         style={{
           maskImage:
             'radial-gradient(ellipse 85% 75% at 50% 40%, black 35%, transparent 100%)',

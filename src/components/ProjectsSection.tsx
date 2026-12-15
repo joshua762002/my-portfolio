@@ -33,28 +33,28 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
           <Reveal key={project.id}>
             <article className="glass-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
               {/* Large Project Thumbnail Placeholder */}
-              <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[320px] bg-gradient-to-br from-rose-50 via-red-50/70 to-white dark:from-[#1B0B10] dark:via-[#0F080B] dark:to-[#210D16] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-white/[0.08] overflow-hidden">
+              <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[320px] bg-gradient-to-br from-[#EFE6E3] via-[#F5EFECC9] to-[#F8F4F2] dark:from-[#1B0B10] dark:via-[#0F080B] dark:to-[#210D16] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-300/70 dark:border-white/[0.08] overflow-hidden">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-red-500/15 dark:bg-red-500/20 blur-[90px]"
+                  className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-rose-400/10 dark:bg-red-500/20 blur-[90px]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-16 -left-12 w-56 h-56 rounded-full bg-rose-500/15 dark:bg-rose-500/20 blur-[90px]"
+                  className="pointer-events-none absolute -bottom-16 -left-12 w-56 h-56 rounded-full bg-red-400/10 dark:bg-rose-500/20 blur-[90px]"
                 />
 
                 <div className="relative flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 dark:bg-red-500/15 border border-red-500/25 dark:border-red-400/35 text-[11px] font-mono text-red-700 dark:text-red-200">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-900/10 dark:bg-red-500/15 border border-red-800/20 dark:border-red-400/35 text-[11px] font-mono text-red-800 dark:text-red-200">
                     <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Featured Project</span>
                   </span>
-                  <span className="text-[11px] font-mono text-zinc-500 dark:text-slate-400">
+                  <span className="text-[11px] font-mono text-stone-500 dark:text-slate-400">
                     Thumbnail Preview
                   </span>
                 </div>
 
                 {/* Clean Abstract CommutAI Concept Visual */}
-                <div className="relative my-6 rounded-xl bg-white/90 dark:bg-[#090507]/85 border border-zinc-200 dark:border-white/10 p-5 space-y-4 shadow-sm dark:shadow-none">
+                <div className="relative my-6 rounded-xl bg-[#F9F5F3]/95 dark:bg-[#090507]/85 border border-stone-300/80 dark:border-white/10 p-5 space-y-4 shadow-xs dark:shadow-none">
                   <div className="flex items-center justify-between">
                     <div className="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
                       {project.title}
@@ -136,7 +136,7 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
                     {project.description}
                   </p>
 
-                  <p className="text-xs sm:text-sm text-zinc-700 dark:text-slate-400 bg-zinc-100/80 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.07] rounded-xl p-3.5">
+                  <p className="text-xs sm:text-sm text-stone-700 dark:text-slate-400 bg-[#EFE9E6] dark:bg-white/[0.03] border border-stone-300/70 dark:border-white/[0.07] rounded-xl p-3.5">
                     {project.achievement}
                   </p>
 
@@ -187,7 +187,7 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {UPCOMING_PROJECT_SLOTS.map((slot, idx) => (
             <Reveal key={slot.id} delayMs={idx * 80}>
-              <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-white/15 bg-white/60 dark:bg-white/[0.015] hover:border-red-400/55 p-6 sm:p-7 flex flex-col justify-between min-h-[190px] transition-colors">
+              <div className="rounded-2xl border border-dashed border-stone-300 dark:border-white/15 bg-[#F8F4F2]/75 dark:bg-white/[0.015] hover:border-red-700/40 dark:hover:border-red-400/55 p-6 sm:p-7 flex flex-col justify-between min-h-[190px] transition-colors">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-slate-400">
                     {slot.slotLabel}

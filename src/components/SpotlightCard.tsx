@@ -53,10 +53,18 @@ export default function SpotlightCard({
       }}
       className={`glass-card relative overflow-hidden ${className}`}
     >
-      {/* Dynamic Cursor-Following Crimson Spotlight */}
+      {/* Dynamic Cursor-Following Spotlight (gentle in light mode) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300 dark:hidden"
+        style={{
+          opacity: coords.active ? 1 : 0,
+          background: `radial-gradient(360px circle at ${coords.x}% ${coords.y}%, rgba(159, 18, 57, 0.07), rgba(185, 28, 28, 0.025) 42%, transparent 72%)`,
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300 hidden dark:block"
         style={{
           opacity: coords.active ? 1 : 0,
           background: `radial-gradient(380px circle at ${coords.x}% ${coords.y}%, rgba(239, 68, 68, 0.16), rgba(244, 63, 94, 0.06) 40%, transparent 72%)`,

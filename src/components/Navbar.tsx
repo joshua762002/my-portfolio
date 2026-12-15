@@ -27,8 +27,8 @@ export default function Navbar({
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/85 dark:bg-[#070507]/85 backdrop-blur-xl border-b border-zinc-200/80 dark:border-white/[0.08] shadow-[0_10px_30px_-15px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_30px_-15px_rgba(0,0,0,0.85)]'
-          : 'bg-white/45 dark:bg-[#070507]/40 backdrop-blur-md border-b border-zinc-200/50 dark:border-white/[0.04]'
+          ? 'bg-[#F4EFEC]/90 dark:bg-[#070507]/85 backdrop-blur-xl border-b border-stone-300/70 dark:border-white/[0.08] shadow-[0_10px_30px_-15px_rgba(36,27,30,0.1)] dark:shadow-[0_10px_30px_-15px_rgba(0,0,0,0.85)]'
+          : 'bg-[#F4EFEC]/60 dark:bg-[#070507]/40 backdrop-blur-md border-b border-stone-300/40 dark:border-white/[0.04]'
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
@@ -57,7 +57,7 @@ export default function Navbar({
         {/* Desktop Nav */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-1 rounded-full bg-zinc-100/80 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.08] p-1"
+          className="hidden lg:flex items-center gap-1 rounded-full bg-[#EAE2DF]/80 dark:bg-white/[0.03] border border-stone-300/70 dark:border-white/[0.08] p-1"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -85,7 +85,7 @@ export default function Navbar({
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-zinc-200 dark:border-white/10 hover:border-red-400/50 text-xs font-medium text-zinc-700 dark:text-slate-200 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#EAE2DF] hover:bg-[#E2D8D4] dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-stone-300 dark:border-white/10 hover:border-red-400/50 text-xs font-medium text-stone-800 dark:text-slate-200 transition-all cursor-pointer"
           >
             {theme === 'dark' ? (
               <>
@@ -121,7 +121,7 @@ export default function Navbar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white/95 dark:bg-[#0E080B]/95 backdrop-blur-xl border-b border-zinc-200 dark:border-white/[0.08] px-4 py-4 space-y-1.5">
+        <div className="lg:hidden bg-[#F5F0ED]/95 dark:bg-[#0E080B]/95 backdrop-blur-xl border-b border-stone-300 dark:border-white/[0.08] px-4 py-4 space-y-1.5">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (

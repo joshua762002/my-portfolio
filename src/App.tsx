@@ -24,7 +24,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#FAF7F8] text-zinc-900 dark:bg-[#070507] dark:text-[#F8FAFC] transition-colors duration-300">
+    <div className="relative min-h-screen overflow-x-clip bg-[#F1ECE9] text-[#241B1E] dark:bg-[#070507] dark:text-[#F8FAFC] transition-colors duration-300">
       <ScrollProgress />
       <BackgroundEffects theme={theme} />
 
