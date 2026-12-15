@@ -8,7 +8,7 @@ export default function EducationSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <Reveal>
           <div className="max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-blue-400">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-red-400">
               06 · Academic Journey
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -22,19 +22,19 @@ export default function EducationSection() {
           {/* Vertical Gradient Line */}
           <div
             aria-hidden="true"
-            className="absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] bg-gradient-to-b from-blue-500 via-violet-500/70 to-slate-800"
+            className="absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] bg-gradient-to-b from-red-500 via-rose-500/70 to-zinc-800"
           />
 
           {EDUCATION_TIMELINE.map((item, idx) => (
-            <Reveal key={item.school} delayMs={idx * 75}>
+            <Reveal key={item.school} delayMs={idx * 75} variant="left">
               <div className="relative">
                 {/* Timeline Dot */}
                 <span
                   aria-hidden="true"
                   className={`absolute -left-[22px] sm:-left-[26px] top-6 w-3.5 h-3.5 rounded-full border-2 ${
                     item.current
-                      ? 'bg-blue-400 border-blue-200 shadow-[0_0_16px_rgba(59,130,246,0.9)]'
-                      : 'bg-[#0D1018] border-violet-400/70'
+                      ? 'bg-red-500 border-red-200 shadow-[0_0_16px_rgba(239,68,68,0.9)]'
+                      : 'bg-[#10090C] border-rose-400/70'
                   }`}
                 />
 
@@ -43,13 +43,13 @@ export default function EducationSection() {
                     <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
                       <GraduationCap
                         className={`w-5 h-5 ${
-                          item.current ? 'text-blue-400' : 'text-violet-400'
+                          item.current ? 'text-red-400' : 'text-rose-400'
                         }`}
                         aria-hidden="true"
                       />
                     </div>
                     <div>
-                      <div className="text-xs font-mono uppercase tracking-wider text-blue-300">
+                      <div className="text-xs font-mono uppercase tracking-wider text-red-300">
                         {item.level}
                       </div>
                       <h3 className="mt-1 text-base sm:text-lg font-semibold text-white">
@@ -65,8 +65,8 @@ export default function EducationSection() {
 
                   <div className="flex items-center gap-2.5 self-start sm:self-center shrink-0">
                     {item.current && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/35 text-[11px] font-mono text-blue-200">
-                        <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse-soft" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-400/35 text-[11px] font-mono text-red-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse-soft" />
                         <span>Current</span>
                       </span>
                     )}

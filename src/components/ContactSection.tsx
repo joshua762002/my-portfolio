@@ -115,7 +115,7 @@ export default function ContactSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl mb-12">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-blue-400">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-red-400">
               07 · Contact
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -137,14 +137,14 @@ export default function ContactSection() {
                   href={`mailto:${DEVELOPER.email}`}
                   className="flex items-center gap-4 min-w-0 group"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-blue-300" aria-hidden="true" />
+                  <div className="w-11 h-11 rounded-xl bg-red-500/15 border border-red-400/30 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-red-300" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-[11px] font-mono uppercase text-slate-400">
                       Email
                     </div>
-                    <div className="text-sm font-medium text-white group-hover:text-blue-300 transition-colors truncate">
+                    <div className="text-sm font-medium text-white group-hover:text-red-300 transition-colors truncate">
                       {DEVELOPER.email}
                     </div>
                   </div>
@@ -171,14 +171,14 @@ export default function ContactSection() {
                 href={`tel:${DEVELOPER.phone}`}
                 className="glass-card rounded-2xl p-5 flex items-center gap-4 group"
               >
-                <div className="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5 text-violet-300" aria-hidden="true" />
+                <div className="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center shrink-0">
+                  <Phone className="w-5 h-5 text-rose-300" aria-hidden="true" />
                 </div>
                 <div>
                   <div className="text-[11px] font-mono uppercase text-slate-400">
                     Phone
                   </div>
-                  <div className="text-sm font-medium text-white group-hover:text-violet-300 transition-colors font-mono">
+                  <div className="text-sm font-medium text-white group-hover:text-rose-300 transition-colors font-mono">
                     {DEVELOPER.phone}
                   </div>
                 </div>
@@ -194,13 +194,13 @@ export default function ContactSection() {
                 className="glass-card rounded-2xl p-5 flex items-center gap-4 group"
               >
                 <div className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0">
-                  <Github className="w-5 h-5 text-slate-200 group-hover:text-blue-300 transition-colors" aria-hidden="true" />
+                  <Github className="w-5 h-5 text-slate-200 group-hover:text-red-300 transition-colors" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] font-mono uppercase text-slate-400">
                     GitHub
                   </div>
-                  <div className="text-sm font-medium text-white group-hover:text-blue-300 transition-colors truncate">
+                  <div className="text-sm font-medium text-white group-hover:text-red-300 transition-colors truncate">
                     github.com/{DEVELOPER.githubHandle}
                   </div>
                 </div>
@@ -215,14 +215,14 @@ export default function ContactSection() {
                 rel="noreferrer"
                 className="glass-card rounded-2xl p-5 flex items-center gap-4 group"
               >
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-400/25 flex items-center justify-center shrink-0">
-                  <Linkedin className="w-5 h-5 text-blue-300" aria-hidden="true" />
+                <div className="w-11 h-11 rounded-xl bg-red-500/10 border border-red-400/25 flex items-center justify-center shrink-0">
+                  <Linkedin className="w-5 h-5 text-red-300" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] font-mono uppercase text-slate-400">
                     LinkedIn
                   </div>
-                  <div className="text-sm font-medium text-white group-hover:text-blue-300 transition-colors truncate">
+                  <div className="text-sm font-medium text-white group-hover:text-red-300 transition-colors truncate">
                     {DEVELOPER.linkedinHandle}
                   </div>
                 </div>
@@ -252,7 +252,7 @@ export default function ContactSection() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
                     aria-invalid={Boolean(errors.name)}
-                    className="w-full rounded-xl bg-[#070910] border border-white/10 focus:border-blue-400 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none transition-colors"
+                    className="w-full rounded-xl bg-[#0A0608] border border-white/10 focus:border-red-400 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none transition-colors"
                   />
                   {errors.name && (
                     <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
@@ -273,7 +273,7 @@ export default function ContactSection() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className="w-full rounded-xl bg-[#070910] border border-white/10 focus:border-blue-400 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none transition-colors"
+                    className="w-full rounded-xl bg-[#0A0608] border border-white/10 focus:border-red-400 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none transition-colors"
                   />
                   {errors.email && (
                     <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
@@ -294,7 +294,7 @@ export default function ContactSection() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Internship, Collaboration, or Question"
-                  className="w-full rounded-xl bg-[#070910] border border-white/10 focus:border-blue-400 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none transition-colors"
+                  className="w-full rounded-xl bg-[#0A0608] border border-white/10 focus:border-red-400 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none transition-colors"
                 />
               </div>
 
@@ -312,7 +312,7 @@ export default function ContactSection() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Write your message here..."
                   aria-invalid={Boolean(errors.message)}
-                  className="w-full rounded-xl bg-[#070910] border border-white/10 focus:border-blue-400 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none transition-colors resize-none"
+                  className="w-full rounded-xl bg-[#0A0608] border border-white/10 focus:border-red-400 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none transition-colors resize-none"
                 />
                 {errors.message && (
                   <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
@@ -328,7 +328,7 @@ export default function ContactSection() {
               )}
 
               {submitState.kind === 'mailto-handoff' && (
-                <div className="rounded-xl bg-blue-500/10 border border-blue-400/30 p-3.5 text-xs sm:text-sm text-blue-200 flex items-start gap-2.5">
+                <div className="rounded-xl bg-red-500/10 border border-red-400/30 p-3.5 text-xs sm:text-sm text-red-200 flex items-start gap-2.5">
                   <Mail className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>
                     No automated mail server is connected yet, so your default email app was opened with your message addressed to{' '}
@@ -354,7 +354,7 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={submitState.kind === 'submitting'}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-violet-500 hover:from-blue-400 hover:to-violet-400 disabled:opacity-60 text-white text-sm font-semibold shadow-[0_0_24px_-8px_rgba(59,130,246,0.75)] transition-all cursor-pointer"
+                  className="btn-crimson-shine inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 disabled:opacity-60 text-white text-sm font-semibold shadow-[0_0_24px_-8px_rgba(239,68,68,0.8)] transition-all cursor-pointer"
                 >
                   <span>
                     {submitState.kind === 'submitting'

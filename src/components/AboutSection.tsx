@@ -7,25 +7,25 @@ const HIGHLIGHTS = [
     icon: GraduationCap,
     label: 'Current Institution',
     value: DEVELOPER.school,
-    accent: 'text-blue-400',
+    accent: 'text-red-400',
   },
   {
     icon: Target,
     label: 'Career Goal',
     value: 'Web Developer with strong Networking & IT Support skills',
-    accent: 'text-violet-400',
+    accent: 'text-rose-400',
   },
   {
     icon: Cpu,
     label: 'Core Focus',
     value: 'Building websites & exploring how systems work',
-    accent: 'text-sky-400',
+    accent: 'text-red-300',
   },
   {
     icon: Compass,
     label: 'Guiding Belief',
     value: 'Dedication, continuous learning, and facing challenges',
-    accent: 'text-indigo-400',
+    accent: 'text-orange-400',
   },
 ];
 
@@ -35,7 +35,7 @@ export default function AboutSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl mb-12">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-blue-400">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-red-400">
               01 · Introduction
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -46,7 +46,7 @@ export default function AboutSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Narrative Card */}
-          <Reveal className="lg:col-span-7">
+          <Reveal className="lg:col-span-7" variant="left">
             <div className="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
               {ABOUT_PARAGRAPHS.map((paragraph, index) => (
                 <p
@@ -64,7 +64,7 @@ export default function AboutSection() {
             {HIGHLIGHTS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <Reveal key={item.label} delayMs={idx * 70}>
+                <Reveal key={item.label} delayMs={idx * 70} variant="right">
                   <div className="glass-card rounded-xl p-4 sm:p-5 flex items-start gap-4">
                     <div className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0">
                       <Icon className={`w-5 h-5 ${item.accent}`} aria-hidden="true" />

@@ -16,7 +16,7 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <Reveal>
           <div className="max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-blue-400">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-red-400">
               03 · Featured Work
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -30,18 +30,18 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
           <Reveal key={project.id}>
             <article className="glass-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
               {/* Large Project Thumbnail Placeholder */}
-              <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[320px] bg-gradient-to-br from-[#0E1424] via-[#0B0E18] to-[#17112B] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/[0.08] overflow-hidden">
+              <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[320px] bg-gradient-to-br from-[#1B0B10] via-[#0F080B] to-[#210D16] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/[0.08] overflow-hidden">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-blue-500/20 blur-[90px]"
+                  className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-red-500/20 blur-[90px]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-16 -left-12 w-56 h-56 rounded-full bg-violet-500/20 blur-[90px]"
+                  className="pointer-events-none absolute -bottom-16 -left-12 w-56 h-56 rounded-full bg-rose-500/20 blur-[90px]"
                 />
 
                 <div className="relative flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-[11px] font-mono text-blue-200">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-400/35 text-[11px] font-mono text-red-200">
                     <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Featured Project</span>
                   </span>
@@ -51,17 +51,17 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
                 </div>
 
                 {/* Clean Abstract CommutAI Concept Visual */}
-                <div className="relative my-6 rounded-xl bg-[#070910]/85 border border-white/10 p-5 space-y-4">
+                <div className="relative my-6 rounded-xl bg-[#090507]/85 border border-white/10 p-5 space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="text-lg font-bold tracking-tight text-white">
                       {project.title}
                     </div>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/35 text-violet-200">
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/35 text-rose-200">
                       DICT Startup Top 20
                     </span>
                   </div>
 
-                  {/* Stylized Route Nodes */}
+                  {/* Stylized Animated Route Nodes */}
                   <svg
                     viewBox="0 0 320 76"
                     className="w-full h-16"
@@ -69,11 +69,12 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
                   >
                     <defs>
                       <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#3B82F6" />
-                        <stop offset="100%" stopColor="#8B5CF6" />
+                        <stop offset="0%" stopColor="#EF4444" />
+                        <stop offset="100%" stopColor="#FB7185" />
                       </linearGradient>
                     </defs>
                     <path
+                      id="commutai-main-path"
                       d="M16 52 C 76 52, 92 20, 156 26 C 210 31, 240 16, 304 20"
                       fill="none"
                       stroke="url(#routeGrad)"
@@ -83,13 +84,20 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
                     <path
                       d="M16 52 C 84 62, 128 60, 188 46 C 234 36, 266 50, 304 48"
                       fill="none"
-                      stroke="rgba(148,163,184,0.28)"
+                      stroke="rgba(248,113,113,0.34)"
                       strokeWidth="1.5"
-                      strokeDasharray="4 4"
+                      className="animate-route-flow"
                     />
-                    <circle cx="16" cy="52" r="5" fill="#3B82F6" />
-                    <circle cx="156" cy="26" r="4.5" fill="#60A5FA" />
-                    <circle cx="304" cy="20" r="5" fill="#8B5CF6" />
+                    <circle cx="16" cy="52" r="5" fill="#EF4444" />
+                    <circle cx="156" cy="26" r="4.5" fill="#F87171" />
+                    <circle cx="304" cy="20" r="5" fill="#FB7185" />
+                    <circle r="4" fill="#FFF1F2">
+                      <animateMotion
+                        dur="3.4s"
+                        repeatCount="indefinite"
+                        path="M16 52 C 76 52, 92 20, 156 26 C 210 31, 240 16, 304 20"
+                      />
+                    </circle>
                   </svg>
 
                   <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-white/[0.06]">
@@ -99,7 +107,7 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
                 </div>
 
                 <div className="relative flex items-center gap-2 text-xs text-slate-300">
-                  <MapPin className="w-3.5 h-3.5 text-violet-400 shrink-0" aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-rose-400 shrink-0" aria-hidden="true" />
                   <span>{project.venue}</span>
                 </div>
               </div>
@@ -107,8 +115,8 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
               {/* Project Narrative & Actions */}
               <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-xs font-medium text-violet-200">
-                    <Award className="w-3.5 h-3.5 text-violet-300" aria-hidden="true" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-xs font-medium text-rose-200">
+                    <Award className="w-3.5 h-3.5 text-rose-300" aria-hidden="true" />
                     <span>DICT Startup Top 20</span>
                   </div>
 
@@ -116,7 +124,7 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
                     <h3 className="text-2xl sm:text-3xl font-bold text-white">
                       {project.title}
                     </h3>
-                    <p className="mt-1 text-sm text-blue-300">{project.tagline}</p>
+                    <p className="mt-1 text-sm text-red-300">{project.tagline}</p>
                   </div>
 
                   <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -146,7 +154,7 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-500 to-violet-500 hover:from-blue-400 hover:to-violet-400 text-white text-xs sm:text-sm font-semibold shadow-[0_0_24px_-8px_rgba(59,130,246,0.75)] transition-all cursor-pointer"
+                    className="btn-crimson-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_24px_-8px_rgba(239,68,68,0.8)] transition-all cursor-pointer"
                   >
                     <span>View Project</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -174,7 +182,7 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {UPCOMING_PROJECT_SLOTS.map((slot, idx) => (
             <Reveal key={slot.id} delayMs={idx * 80}>
-              <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.015] hover:border-blue-400/35 p-6 sm:p-7 flex flex-col justify-between min-h-[190px] transition-colors">
+              <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.015] hover:border-red-400/40 p-6 sm:p-7 flex flex-col justify-between min-h-[190px] transition-colors">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
                     {slot.slotLabel}

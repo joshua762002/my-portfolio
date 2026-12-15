@@ -1,6 +1,7 @@
 import { Building2, Cpu, MapPin, QrCode, Route, ShieldAlert } from 'lucide-react';
 import { CAPSTONE_PROJECT } from '../data/portfolio';
 import Reveal from './Reveal';
+import SpotlightCard from './SpotlightCard';
 
 const FEATURE_ICONS = {
   qr: QrCode,
@@ -15,7 +16,7 @@ export default function CapstoneSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <Reveal>
           <div className="max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-violet-400">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-red-400">
               04 · Capstone Project
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -29,7 +30,7 @@ export default function CapstoneSection() {
             {/* Top Overview + Metadata */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               <div className="lg:col-span-8 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-xs font-mono text-violet-200">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-400/30 text-xs font-mono text-red-200">
                   <span>Intelligent Public Transportation System</span>
                 </div>
 
@@ -44,7 +45,7 @@ export default function CapstoneSection() {
 
               <div className="lg:col-span-4 space-y-3 rounded-xl bg-white/[0.03] border border-white/[0.08] p-4 sm:p-5">
                 <div className="flex items-start gap-3">
-                  <Building2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" aria-hidden="true" />
+                  <Building2 className="w-4 h-4 text-red-400 mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
                     <div className="text-[11px] font-mono uppercase text-slate-400">
                       Partner Cooperative
@@ -56,7 +57,7 @@ export default function CapstoneSection() {
                 </div>
 
                 <div className="pt-3 border-t border-white/[0.06] flex items-start gap-3">
-                  <Route className="w-4 h-4 text-violet-400 mt-0.5 shrink-0" aria-hidden="true" />
+                  <Route className="w-4 h-4 text-rose-400 mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
                     <div className="text-[11px] font-mono uppercase text-slate-400">
                       Tested Route
@@ -74,20 +75,22 @@ export default function CapstoneSection() {
               {CAPSTONE_PROJECT.features.map((feature) => {
                 const Icon = FEATURE_ICONS[feature.id];
                 return (
-                  <div
+                  <SpotlightCard
                     key={feature.id}
-                    className="rounded-xl bg-[#090C14]/80 border border-white/[0.07] hover:border-blue-400/35 p-4 space-y-2.5 transition-colors"
+                    className="rounded-xl bg-[#10090C]/85 p-4"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500/15 to-violet-500/15 border border-blue-400/25 flex items-center justify-center">
-                      <Icon className="w-4 h-4 text-blue-300" aria-hidden="true" />
+                    <div className="space-y-2.5">
+                      <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-red-500/15 to-rose-500/15 border border-red-400/25 flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-red-300" aria-hidden="true" />
+                      </div>
+                      <h4 className="text-sm font-semibold text-white">
+                        {feature.title}
+                      </h4>
+                      <p className="text-xs text-slate-400 leading-relaxed">
+                        {feature.detail}
+                      </p>
                     </div>
-                    <h4 className="text-sm font-semibold text-white">
-                      {feature.title}
-                    </h4>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      {feature.detail}
-                    </p>
-                  </div>
+                  </SpotlightCard>
                 );
               })}
             </div>

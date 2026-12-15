@@ -36,11 +36,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       aria-labelledby="project-modal-title"
     >
       <div
-        className="w-full max-w-2xl rounded-2xl bg-[#0D1018] border border-blue-400/25 shadow-[0_25px_70px_-15px_rgba(59,130,246,0.35)] overflow-hidden"
+        className="w-full max-w-2xl rounded-2xl bg-[#10090C] border border-red-400/30 shadow-[0_25px_70px_-15px_rgba(239,68,68,0.38)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] bg-white/[0.02]">
-          <span className="text-xs font-mono uppercase tracking-wider text-blue-300">
+          <span className="text-xs font-mono uppercase tracking-wider text-red-300">
             Featured Project Details
           </span>
           <button
@@ -62,21 +62,21 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             >
               {project.title}
             </h3>
-            <p className="mt-1 text-sm text-blue-300">{project.tagline}</p>
+            <p className="mt-1 text-sm text-red-300">{project.tagline}</p>
           </div>
 
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
             {project.description}
           </p>
 
-          <div className="rounded-xl bg-gradient-to-r from-blue-500/10 to-violet-500/10 border border-blue-400/25 p-4 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-blue-300">
+          <div className="rounded-xl bg-gradient-to-r from-red-500/10 to-rose-500/10 border border-red-400/25 p-4 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-red-300">
               <Award className="w-4 h-4" />
               <span>Recognition</span>
             </div>
             <p className="text-sm text-slate-100">{project.achievement}</p>
             <div className="flex items-center gap-1.5 text-xs text-slate-400">
-              <MapPin className="w-3.5 h-3.5 text-violet-400" />
+              <MapPin className="w-3.5 h-3.5 text-rose-400" />
               <span>Event Venue: {project.venue}</span>
             </div>
           </div>
@@ -101,7 +101,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500 hover:bg-blue-400 text-white text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-semibold transition-colors"
                 >
                   <span>Live Preview</span>
                   <ExternalLink className="w-3.5 h-3.5" />

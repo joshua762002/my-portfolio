@@ -5,17 +5,17 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-void: #07080d;
-  --color-charcoal: #0d1018;
-  --color-panel: #121623;
-  --color-electric: #3b82f6;
-  --color-violet: #8b5cf6;
+  --color-void: #070507;
+  --color-charcoal: #120b0e;
+  --color-panel: #190e13;
+  --color-crimson: #ef4444;
+  --color-ruby: #f43f5e;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #07080d;
+    background-color: #070507;
     color: #f8fafc;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
@@ -33,22 +33,22 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #07080d;
+    background: #070507;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1e2436;
+    background: #2c161b;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #7f1d1d;
   }
 }
 
-/* Fine subtle dot-matrix backdrop */
+/* Fine subtle crimson dot-matrix backdrop */
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(248, 113, 113, 0.2) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -58,21 +58,21 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(24px, -18px, 0) scale(1.06);
+    transform: translate3d(26px, -18px, 0) scale(1.08);
   }
 }
 
-.aurora-orb-blue {
-  animation: aurora-float 16s ease-in-out infinite;
+.aurora-orb-crimson {
+  animation: aurora-float 15s ease-in-out infinite;
 }
 
-.aurora-orb-violet {
-  animation: aurora-float 20s ease-in-out infinite reverse;
+.aurora-orb-rose {
+  animation: aurora-float 19s ease-in-out infinite reverse;
 }
 
-/* Selective glassmorphism card */
+/* Selective crimson glassmorphism card */
 .glass-card {
-  background: linear-gradient(180deg, rgba(18, 22, 35, 0.78) 0%, rgba(11, 13, 21, 0.9) 100%);
+  background: linear-gradient(180deg, rgba(24, 13, 17, 0.8) 0%, rgba(12, 7, 10, 0.92) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -83,14 +83,40 @@
 }
 
 .glass-card:hover {
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: rgba(239, 68, 68, 0.42);
   box-shadow:
-    0 20px 50px -24px rgba(0, 0, 0, 0.85),
-    0 0 28px -10px rgba(59, 130, 246, 0.18),
-    0 0 24px -12px rgba(139, 92, 246, 0.16);
+    0 20px 50px -24px rgba(0, 0, 0, 0.88),
+    0 0 32px -10px rgba(239, 68, 68, 0.24),
+    0 0 24px -12px rgba(244, 63, 94, 0.2);
 }
 
-/* Subtle animated gradient accent */
+/* Sweeping shine effect on primary crimson CTA buttons */
+.btn-crimson-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-crimson-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-crimson-shine:hover::after {
+  transform: translateX(300%) skewX(-18deg);
+}
+
+/* Animated crimson-ruby gradient text */
 @keyframes gradient-shift {
   0%,
   100% {
@@ -102,12 +128,12 @@
 }
 
 .text-gradient-accent {
-  background: linear-gradient(90deg, #60a5fa, #a78bfa, #38bdf8, #60a5fa);
-  background-size: 220% auto;
+  background: linear-gradient(90deg, #f87171, #ef4444, #fb7185, #fb923c, #f87171);
+  background-size: 240% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gradient-shift 8s ease infinite;
+  animation: gradient-shift 7s ease infinite;
 }
 
 /* Typing caret */
@@ -140,21 +166,80 @@
 }
 
 .animate-pulse-soft {
-  animation: pulse-soft 2.5s ease-in-out infinite;
+  animation: pulse-soft 2.4s ease-in-out infinite;
 }
 
-/* Scroll reveal animation */
+/* Rotating conic border glow for featured portrait */
+@keyframes conic-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.conic-crimson-ring {
+  position: relative;
+  overflow: hidden;
+}
+
+.conic-crimson-ring::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(239, 68, 68, 0.65) 70deg,
+    rgba(244, 63, 94, 0.75) 130deg,
+    transparent 200deg,
+    rgba(251, 146, 60, 0.35) 280deg,
+    transparent 360deg
+  );
+  animation: conic-spin 10s linear infinite;
+  pointer-events: none;
+}
+
+/* Flowing route line animation */
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-route-flow {
+  stroke-dasharray: 6 6;
+  animation: route-dash 2.2s linear infinite;
+}
+
+/* Scroll reveal animation variants */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
   transition:
     opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.reveal-up {
+  transform: translateY(24px);
+}
+
+.reveal-left {
+  transform: translateX(-24px);
+}
+
+.reveal-right {
+  transform: translateX(24px);
+}
+
+.reveal-scale {
+  transform: scale(0.95);
+}
+
 .reveal-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -167,8 +252,13 @@
     transition: none;
   }
   .text-gradient-accent,
-  .aurora-orb-blue,
-  .aurora-orb-violet {
+  .aurora-orb-crimson,
+  .aurora-orb-rose,
+  .conic-crimson-ring::before,
+  .animate-route-flow {
     animation: none;
+  }
+  .btn-crimson-shine::after {
+    display: none;
   }
 }

@@ -20,17 +20,17 @@ export default function Navbar({ activeSection }: NavbarProps) {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#07080D]/80 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_10px_30px_-15px_rgba(0,0,0,0.8)]'
-          : 'bg-[#07080D]/35 backdrop-blur-md border-b border-white/[0.04]'
+          ? 'bg-[#070507]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_10px_30px_-15px_rgba(0,0,0,0.85)]'
+          : 'bg-[#070507]/40 backdrop-blur-md border-b border-white/[0.04]'
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
         {/* Brand */}
         <a
           href="#home"
-          className="group inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+          className="group inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg"
         >
-          <span className="w-9 h-9 rounded-lg overflow-hidden border border-blue-500/35 bg-[#0D1018] group-hover:border-violet-400/70 transition-colors">
+          <span className="w-9 h-9 rounded-lg overflow-hidden border border-red-500/40 bg-[#120B0E] group-hover:border-rose-400/75 transition-colors">
             <img
               src={DEVELOPER.avatar}
               alt={DEVELOPER.name}
@@ -61,7 +61,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
                 aria-current={isActive ? 'page' : undefined}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                   isActive
-                    ? 'bg-gradient-to-r from-blue-500/20 to-violet-500/20 text-white border border-blue-400/35 shadow-[0_0_18px_-6px_rgba(59,130,246,0.6)]'
+                    ? 'bg-gradient-to-r from-red-500/20 to-rose-500/20 text-white border border-red-400/40 shadow-[0_0_20px_-6px_rgba(239,68,68,0.65)]'
                     : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent'
                 }`}
               >
@@ -75,7 +75,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
         <div className="flex items-center gap-2.5">
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-blue-500 to-violet-500 hover:from-blue-400 hover:to-violet-400 text-white shadow-[0_0_24px_-6px_rgba(59,130,246,0.65)] transition-all"
+            className="btn-crimson-shine hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-[0_0_24px_-6px_rgba(239,68,68,0.75)] transition-all"
           >
             Contact Me
           </a>
@@ -85,7 +85,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-lg bg-white/[0.04] border border-white/10 text-slate-200 hover:border-blue-400/40 transition-colors cursor-pointer"
+            className="lg:hidden p-2 rounded-lg bg-white/[0.04] border border-white/10 text-slate-200 hover:border-red-400/50 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -94,7 +94,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#0A0C13]/95 backdrop-blur-xl border-b border-white/[0.08] px-4 py-4 space-y-1.5">
+        <div className="lg:hidden bg-[#0E080B]/95 backdrop-blur-xl border-b border-white/[0.08] px-4 py-4 space-y-1.5">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -104,7 +104,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
                 onClick={() => setMobileOpen(false)}
                 className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-blue-500/15 text-blue-300 border border-blue-500/30'
+                    ? 'bg-red-500/15 text-red-300 border border-red-500/35'
                     : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
